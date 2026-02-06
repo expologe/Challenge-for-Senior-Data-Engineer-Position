@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data Architecture Diagram</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">◆</span>
+                    <h1 class="editable" data-placeholder="Project Name">Big Data Architecture</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-action" id="toggleEdit" title="Toggle Edit Mode">
+                        <span class="icon">✏️</span>
+                        <span>Edit Mode</span>
+                    </button>
+                    <button class="btn-action" id="saveLayout" title="Save Layout">
+                        <span class="icon">💾</span>
+                        <span>Save</span>
+                    </button>
+                    <button class="btn-action" id="resetLayout" title="Reset Layout">
+                        <span class="icon">🔄</span>
+                        <span>Reset</span>
+                    </button>
+                    <button class="btn-action" id="exportBtn" title="Export as Image">
+                        <span class="icon">📷</span>
+                        <span>Export</span>
+                    </button>
+                    <button class="btn-action" id="screenshotGuideBtn" title="วิธีแคปจอ PNG ยาว"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="icon">📸</span>
+                        <span>วิธีแคปจอ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="edit-indicator" id="editIndicator">
+                <span class="pulse"></span>
+                <span>Edit Mode Active - Click text to edit, Drag cards to reorder</span>
+            </div>
+        </header>
+
+        <!-- Main Canvas -->
+        <main class="main-content">
+            <div class="architecture-canvas" id="canvas">
+
+                <!-- ============================================ -->
+                <!-- DATA INBOUND SECTION -->
+                <!-- ============================================ -->
+                <div class="flow-section inbound-section">
+                    <div class="section-title">
+                        <span class="direction-arrow inbound">⬇️</span>
+                        <h2 class="editable" data-placeholder="Section Title">DATA INBOUND</h2>
+                        <span class="section-badge inbound">Sources → Cloud</span>
+                    </div>
+
+                    <div class="flow-container">
+                        <!-- On-Premise Sources -->
+                        <div class="zone-column" id="zone-sources">
+                            <div class="zone-header">
+                                <span class="zone-icon">🏢</span>
+                                <h3 class="editable">ON-PREMISE SOURCES</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="sources-cards">
+                                <!-- RDBMS Card -->
+                                <div class="card draggable" data-category="database">
+                                    <div class="card-header">
+                                        <span class="card-icon">🗄️</span>
+                                        <h4 class="editable">RDBMS Databases</h4>
+                                        <span class="card-badge">5 Sources</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🐬</span>
+                                            <span class="editable">MySQL</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔶</span>
+                                            <span class="editable">Oracle</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔷</span>
+                                            <span class="editable">SQL Server</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📊</span>
+                                            <span class="editable">SAP B1</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🍃</span>
+                                            <span class="editable">MongoDB</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="protocol editable">Protocol: CDC (Debezium)</span>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Debezium CDC</span> ดึงข้อมูลแบบ Change Data
+                                            Capture จาก RDBMS sources โดย Debezium จะ monitor transaction log (MySQL
+                                            binlog, Oracle LogMiner, SQL Server CDC) แล้วส่ง change events ไปยัง <span
+                                                class="tech-tag">Pub/Sub</span> หรือ <span class="tech-tag">Kafka</span>
+                                        </p>
+                                        <ul>
+                                            <li>Near real-time sync ไม่กระทบ source DB performance</li>
+                                            <li>รองรับ schema evolution และ initial snapshot</li>
+                                            <li>Deploy บน <span class="highlight">GKE</span> หรือ <span
+                                                    class="highlight">Dataflow Runner</span></li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Click to add notes...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- IoT Card -->
+                                <div class="card draggable" data-category="streaming">
+                                    <div class="card-header">
+                                        <span class="card-icon">📡</span>
+                                        <h4 class="editable">IoT Sensors</h4>
+                                        <span class="card-badge streaming">Real-time</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">⚡</span>
+                                            <span class="editable">Power Sensors</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🌡️</span>
+                                            <span class="editable">Temperature Sensors</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🌀</span>
+                                            <span class="editable">Fan Status Sensors</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="protocol editable">Protocol: MQTT</span>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Cloud IoT Core</span> (หรือ MQTT Broker บน GKE)
+                                            รับข้อมูล sensor แบบ real-time ผ่าน MQTT protocol แล้ว route ไปยัง <span
+                                                class="tech-tag">Pub/Sub</span> topic ก่อนเข้า streaming pipeline</p>
+                                        <ul>
+                                            <li>รองรับ millions of devices พร้อมกัน</li>
+                                            <li>ใช้ <span class="highlight">Dataflow Streaming</span> ทำ
+                                                windowing/aggregation</li>
+                                            <li>Late data handling ด้วย watermark และ allowed lateness</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Real-time streaming every 5
+                                                    seconds</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Files Card -->
+                                <div class="card draggable" data-category="files">
+                                    <div class="card-header">
+                                        <span class="card-icon">📁</span>
+                                        <h4 class="editable">Files & Logs</h4>
+                                        <span class="card-badge batch">Batch</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📷</span>
+                                            <span class="editable">Camera Images (PNG)</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📝</span>
+                                            <span class="editable">Error Logs (TXT)</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📊</span>
+                                            <span class="editable">Machine Data (TSV)</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">💳</span>
+                                            <span class="editable">POS Transactions (CSV)</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span class="protocol editable">Transfer: SFTP / gsutil</span>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Cloud Storage Transfer Service</span> หรือ <span
+                                                class="tech-tag">gsutil</span> sync แบบ scheduled สำหรับ batch files และ
+                                            <span class="tech-tag">Cloud Functions</span> trigger เมื่อมีไฟล์ใหม่เข้า
+                                            bucket
+                                        </p>
+                                        <ul>
+                                            <li>Image files: Vision API pre-process หรือ store raw to GCS</li>
+                                            <li>CSV/TSV: Dataflow batch job แปลงเป็น Parquet ก่อนเข้า BigQuery</li>
+                                            <li>Logs: Fluentd/Fluent Bit ส่งไป Cloud Logging แล้ว export to BQ</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Daily batch upload at 02:00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inbound Arrow -->
+                        <div class="flow-arrow-container">
+                            <div class="flow-arrow inbound">
+                                <div class="arrow-line">
+                                    <div class="arrow-particle"></div>
+                                    <div class="arrow-particle delay1"></div>
+                                    <div class="arrow-particle delay2"></div>
+                                </div>
+                                <div class="arrow-label">
+                                    <span class="editable">VPN / Interconnect</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cloud Ingestion -->
+                        <div class="zone-column" id="zone-ingestion">
+                            <div class="zone-header cloud">
+                                <span class="zone-icon">☁️</span>
+                                <h3 class="editable">CLOUD INGESTION</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="ingestion-cards">
+                                <!-- DMZ Layer Card -->
+                                <div class="card draggable dmz-card" data-category="middleware">
+                                    <div class="card-header">
+                                        <span class="card-icon">🛡️</span>
+                                        <h4 class="editable">DMZ Layer</h4>
+                                        <span class="card-badge security">Security</span>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔄</span>
+                                            <span class="editable">Debezium CDC</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📨</span>
+                                            <span class="editable">Apache Kafka</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔌</span>
+                                            <span class="editable">Kafka Connect</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p><span class="highlight">DMZ Layer</span> เป็นชั้น buffer zone ระหว่าง
+                                            on-premise และ cloud โดยใช้ <span class="tech-tag">Apache Kafka</span>
+                                            (Confluent Cloud หรือ self-managed บน GKE) เป็น message broker</p>
+                                        <ul>
+                                            <li>Debezium source connectors capture changes จาก RDBMS</li>
+                                            <li>Kafka Connect sink connectors ส่งไป Pub/Sub หรือ GCS</li>
+                                            <li>Schema Registry จัดการ Avro/JSON schema versioning</li>
+                                            <li>รองรับ exactly-once semantics ด้วย Kafka transactions</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Handles CDC from on-premise</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- GCP Ingestion Card -->
+                                <div class="card draggable gcp-card" data-category="gcp">
+                                    <div class="card-header">
+                                        <span class="card-icon">📥</span>
+                                        <h4 class="editable">GCP Ingestion Services</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔄</span>
+                                            <span class="editable">Datastream</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📨</span>
+                                            <span class="editable">Cloud Pub/Sub</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📡</span>
+                                            <span class="editable">IoT Core</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📁</span>
+                                            <span class="editable">Cloud Storage</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">λ</span>
+                                            <span class="editable">Cloud Functions</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p><span class="highlight">Managed GCP services</span> สำหรับ ingestion ที่
+                                            scalable และ serverless</p>
+                                        <ul>
+                                            <li><span class="tech-tag">Datastream</span> สำหรับ CDC จาก MySQL/Oracle ไป
+                                                BigQuery/GCS โดยตรง</li>
+                                            <li><span class="tech-tag">Pub/Sub</span> เป็น message queue รองรับ
+                                                streaming data (ไม่มี message limit)</li>
+                                            <li><span class="tech-tag">Cloud Functions</span> เป็น event-driven trigger
+                                                ทำ lightweight processing</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">GCP native ingestion services</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- External Sources Card -->
+                                <div class="card draggable external-card" data-category="external">
+                                    <div class="card-header">
+                                        <span class="card-icon">🌐</span>
+                                        <h4 class="editable">External Sources</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">☁️</span>
+                                            <span class="editable">AWS DynamoDB</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📈</span>
+                                            <span class="editable">Google Analytics 4</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🏦</span>
+                                            <span class="editable">BOT Holiday API</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Cloud Functions</span> หรือ <span
+                                                class="tech-tag">Cloud Scheduler</span> + <span
+                                                class="tech-tag">Workflows</span> ดึงข้อมูลจาก external APIs แบบ
+                                            scheduled</p>
+                                        <ul>
+                                            <li>AWS DynamoDB: ใช้ <span class="highlight">BigQuery OMNI</span>
+                                                cross-cloud query หรือ ETL ผ่าน Dataflow</li>
+                                            <li>GA4: native export to BigQuery (เปิดใน GA4 settings)</li>
+                                            <li>REST APIs: Cloud Functions pull data แล้วเขียนลง GCS/BQ</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Third-party data sources</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- PROCESSING & STORAGE SECTION -->
+                <!-- ============================================ -->
+                <div class="processing-section">
+                    <div class="section-title">
+                        <span class="direction-arrow processing">⚙️</span>
+                        <h2 class="editable">PROCESSING & STORAGE</h2>
+                    </div>
+
+                    <div class="processing-container">
+                        <!-- Processing Column -->
+                        <div class="zone-column" id="zone-processing">
+                            <div class="zone-header processing">
+                                <span class="zone-icon">⚙️</span>
+                                <h3 class="editable">PROCESSING</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="processing-cards">
+                                <div class="card draggable gcp-card" data-category="processing">
+                                    <div class="card-header">
+                                        <span class="card-icon">⚡</span>
+                                        <h4 class="editable">Processing Engines</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">⚡</span>
+                                            <span class="editable">Cloud Dataflow</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔧</span>
+                                            <span class="editable">dbt Cloud</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">⚙️</span>
+                                            <span class="editable">Dataproc (Spark)</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Apache Beam</span> บน <span
+                                                class="tech-tag">Cloud Dataflow</span> สำหรับ unified batch/streaming
+                                            และ <span class="tech-tag">dbt</span> สำหรับ SQL transformations</p>
+                                        <ul>
+                                            <li><span class="highlight">Dataflow</span>: streaming/batch, auto-scaling,
+                                                exactly-once</li>
+                                            <li><span class="highlight">dbt Cloud</span>: SQL-based transforms, testing,
+                                                documentation, lineage</li>
+                                            <li><span class="highlight">Dataproc</span>: heavy Spark jobs, ML
+                                                preprocessing</li>
+                                            <li>ใช้ Composer (Airflow) orchestrate ทั้งหมด</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Batch and stream processing</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Lake -->
+                        <div class="zone-column medallion-zone" id="zone-datalake">
+                            <div class="zone-header storage">
+                                <span class="zone-icon">💾</span>
+                                <h3 class="editable">DATA LAKE (Medallion)</h3>
+                            </div>
+
+                            <div class="medallion-container">
+                                <div class="medallion bronze draggable">
+                                    <div class="medal-icon">🥉</div>
+                                    <div class="medal-name editable">BRONZE</div>
+                                    <div class="medal-desc editable">Raw Data</div>
+                                </div>
+                                <div class="medallion-arrow">→</div>
+                                <div class="medallion silver draggable">
+                                    <div class="medal-icon">🥈</div>
+                                    <div class="medal-name editable">SILVER</div>
+                                    <div class="medal-desc editable">Cleaned</div>
+                                </div>
+                                <div class="medallion-arrow">→</div>
+                                <div class="medallion gold draggable">
+                                    <div class="medal-icon">🥇</div>
+                                    <div class="medal-name editable">GOLD</div>
+                                    <div class="medal-desc editable">Analytics Ready</div>
+                                </div>
+                            </div>
+                            <div class="card-description"
+                                style="margin-top: 0.5rem; background: rgba(0,0,0,0.2); border-radius: 6px;">
+                                <div class="desc-title"><span class="icon">💡</span> Medallion Architecture</div>
+                                <p>ใช้ <span class="highlight">Medallion Architecture</span> แบ่งข้อมูลเป็น 3 layers บน
+                                    <span class="tech-tag">Cloud Storage</span>
+                                </p>
+                                <ul>
+                                    <li><span class="highlight">Bronze</span>: raw data as-is (Avro/JSON), เก็บ history
+                                        ทั้งหมด</li>
+                                    <li><span class="highlight">Silver</span>: cleaned, deduplicated, schema enforced
+                                        (Parquet)</li>
+                                    <li><span class="highlight">Gold</span>: aggregated, business logic applied,
+                                        analytics-ready</li>
+                                    <li>ใช้ <span class="tech-tag">Iceberg/Hudi</span> สำหรับ ACID transactions บน data
+                                        lake</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- BigQuery -->
+                        <div class="zone-column" id="zone-warehouse">
+                            <div class="zone-header warehouse">
+                                <span class="zone-icon">📊</span>
+                                <h3 class="editable">DATA WAREHOUSE</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="warehouse-cards">
+                                <div class="card draggable bigquery-card" data-category="warehouse">
+                                    <div class="card-header">
+                                        <span class="card-icon">📊</span>
+                                        <h4 class="editable">BigQuery Datasets</h4>
+                                    </div>
+                                    <div class="card-content datasets-grid">
+                                        <div class="dataset-item editable-item">
+                                            <span class="editable">raw_layer</span>
+                                        </div>
+                                        <div class="dataset-item editable-item">
+                                            <span class="editable">staging_layer</span>
+                                        </div>
+                                        <div class="dataset-item editable-item">
+                                            <span class="editable">marts_layer</span>
+                                        </div>
+                                        <div class="dataset-item editable-item">
+                                            <span class="editable">ml_features</span>
+                                        </div>
+                                    </div>
+                                    <div class="security-tags">
+                                        <span class="tag editable">🔐 Row-Level Security</span>
+                                        <span class="tag editable">🔒 Column Masking</span>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p><span class="highlight">BigQuery</span> เป็น serverless data warehouse
+                                            ที่รองรับ petabyte-scale และ ML integration</p>
+                                        <ul>
+                                            <li><span class="tech-tag">Partitioning</span>: แบ่งตาม date/ingestion_time
+                                                ลด cost</li>
+                                            <li><span class="tech-tag">Clustering</span>: เรียงตาม column ที่ query บ่อย
+                                            </li>
+                                            <li><span class="tech-tag">Row-Level Security</span>: ใช้ CREATE ROW ACCESS
+                                                POLICY จำกัดตาม region/province</li>
+                                            <li><span class="tech-tag">Column-Level Security</span>: ใช้ Policy Tags
+                                                mask ข้อมูล sensitive</li>
+                                            <li>Slot reservation สำหรับ workload หนัก</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Central data warehouse</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ML/AI -->
+                        <div class="zone-column" id="zone-ml">
+                            <div class="zone-header ml">
+                                <span class="zone-icon">🤖</span>
+                                <h3 class="editable">ML & AI</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="ml-cards">
+                                <div class="card draggable ml-card" data-category="ml">
+                                    <div class="card-header">
+                                        <span class="card-icon">🤖</span>
+                                        <h4 class="editable">Vertex AI Models</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="ml-model-item">
+                                            <span class="model-icon">📷</span>
+                                            <div class="model-info">
+                                                <span class="model-name editable">Object Detection</span>
+                                                <span class="model-type editable">AutoML Vision</span>
+                                            </div>
+                                        </div>
+                                        <div class="ml-model-item">
+                                            <span class="model-icon">⚡</span>
+                                            <div class="model-info">
+                                                <span class="model-name editable">Failure Prediction</span>
+                                                <span class="model-type editable">AutoML Tabular</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p><span class="highlight">Vertex AI</span> unified ML platform สำหรับทำ
+                                            training, deployment และ monitoring</p>
+                                        <ul>
+                                            <li><span class="tech-tag">AutoML</span>: Vision/Tabular สำหรับ rapid
+                                                prototyping</li>
+                                            <li><span class="tech-tag">Custom Training</span>: TensorFlow/PyTorch บน
+                                                managed GPU</li>
+                                            <li><span class="tech-tag">Feature Store</span>: เก็บ centralized features
+                                                สำหรับ reuse</li>
+                                            <li><span class="tech-tag">Model Registry</span>: version control และ A/B
+                                                deployment</li>
+                                            <li>ใช้ <span class="highlight">Vertex AI Pipelines</span> (Kubeflow) ทำ ML
+                                                CI/CD</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">ML models for prediction</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- DATA OUTBOUND SECTION -->
+                <!-- ============================================ -->
+                <div class="flow-section outbound-section">
+                    <div class="section-title">
+                        <span class="direction-arrow outbound">⬆️</span>
+                        <h2 class="editable">DATA OUTBOUND</h2>
+                        <span class="section-badge outbound">Cloud → Consumers</span>
+                    </div>
+
+                    <div class="flow-container reverse">
+                        <!-- Serving Layer -->
+                        <div class="zone-column" id="zone-serving">
+                            <div class="zone-header serving">
+                                <span class="zone-icon">📤</span>
+                                <h3 class="editable">SERVING LAYER</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="serving-cards">
+                                <!-- BI Tools Card -->
+                                <div class="card draggable" data-category="bi">
+                                    <div class="card-header">
+                                        <span class="card-icon">📊</span>
+                                        <h4 class="editable">BI & Analytics Tools</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📊</span>
+                                            <span class="editable">Tableau</span>
+                                            <span class="connector editable">BigQuery Connector</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔧</span>
+                                            <span class="editable">Alteryx</span>
+                                            <span class="connector editable">ODBC Driver</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📈</span>
+                                            <span class="editable">Looker Studio</span>
+                                            <span class="connector editable">Native</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>เชื่อมต่อ BI tools กับ <span class="highlight">BigQuery</span> โดยตรงผ่าน
+                                            native connectors หรือ ODBC/JDBC</p>
+                                        <ul>
+                                            <li><span class="tech-tag">Tableau</span>: ใช้ native BQ connector, ตั้ง
+                                                OAuth service account</li>
+                                            <li><span class="tech-tag">Looker Studio</span>: native integration,
+                                                ไม่ต้องติดตั้งเพิ่ม</li>
+                                            <li>Authorized Views สำหรับแชร์ข้อมูลที่ filtered แล้ว</li>
+                                            <li>BI Engine เร่ง in-memory analysis สำหรับ sub-second query</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">BI tools connect to BigQuery</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- API Gateway Card -->
+                                <div class="card draggable" data-category="api">
+                                    <div class="card-header">
+                                        <span class="card-icon">🌐</span>
+                                        <h4 class="editable">API Services</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🚀</span>
+                                            <span class="editable">Cloud Run</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🌐</span>
+                                            <span class="editable">API Gateway</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🛡️</span>
+                                            <span class="editable">Cloud Armor</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>ใช้ <span class="highlight">Cloud Run</span> + <span class="tech-tag">API
+                                                Gateway</span> สำหรับ expose data เป็น REST/GraphQL APIs</p>
+                                        <ul>
+                                            <li><span class="tech-tag">Cloud Run</span>: serverless containers,
+                                                auto-scaling to zero</li>
+                                            <li><span class="tech-tag">API Gateway</span>: rate limiting, API keys,
+                                                OpenAPI spec</li>
+                                            <li><span class="tech-tag">Cloud Armor</span>: WAF protection, DDoS
+                                                mitigation</li>
+                                            <li>ใช้ Cloud Endpoints + ESP สำหรับ authentication/authorization</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">Secure API endpoints</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Outbound Arrow -->
+                        <div class="flow-arrow-container">
+                            <div class="flow-arrow outbound">
+                                <div class="arrow-line reverse">
+                                    <div class="arrow-particle"></div>
+                                    <div class="arrow-particle delay1"></div>
+                                    <div class="arrow-particle delay2"></div>
+                                </div>
+                                <div class="arrow-label">
+                                    <span class="editable">Secure Connections</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Consumers -->
+                        <div class="zone-column" id="zone-consumers">
+                            <div class="zone-header consumers">
+                                <span class="zone-icon">👥</span>
+                                <h3 class="editable">CONSUMERS</h3>
+                            </div>
+
+                            <div class="cards-container sortable" id="consumer-cards">
+                                <div class="card draggable" data-category="users">
+                                    <div class="card-header">
+                                        <span class="card-icon">👥</span>
+                                        <h4 class="editable">Data Consumers</h4>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="item editable-item">
+                                            <span class="item-icon">👔</span>
+                                            <span class="editable">Business Users</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">📊</span>
+                                            <span class="editable">Data Analysts</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🤖</span>
+                                            <span class="editable">ML Engineers</span>
+                                        </div>
+                                        <div class="item editable-item">
+                                            <span class="item-icon">🔗</span>
+                                            <span class="editable">External Partners</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-description">
+                                        <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                        <p>กำหนดสิทธิ์การเข้าถึงข้อมูลตาม role และพื้นที่ดูแล</p>
+                                        <ul>
+                                            <li><span class="tech-tag">Business Users</span>: เข้าถึงผ่าน BI tools, เห็น
+                                                marts_layer เท่านั้น</li>
+                                            <li><span class="tech-tag">Data Analysts</span>: query BigQuery โดยตรง, เห็น
+                                                staging + marts</li>
+                                            <li><span class="tech-tag">ML Engineers</span>: เข้าถึง Feature Store,
+                                                Vertex AI</li>
+                                            <li><span class="tech-tag">External Partners</span>: Analytics Hub shared
+                                                datasets</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-comments">
+                                        <div class="comments-header">
+                                            <span class="comments-icon">💬</span>
+                                            <span>Comments</span>
+                                            <button class="btn-add-comment" title="Add Comment">+</button>
+                                        </div>
+                                        <div class="comments-list">
+                                            <div class="comment-item">
+                                                <span class="comment-text editable">End users and partners</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Write-back Section -->
+                    <div class="writeback-section">
+                        <div class="writeback-header">
+                            <span class="icon">↩️</span>
+                            <h4 class="editable">WRITE-BACK TO ON-PREMISE</h4>
+                        </div>
+                        <div class="writeback-content">
+                            <div class="writeback-flow">
+                                <span class="source editable">BigQuery Results</span>
+                                <span class="arrow">→</span>
+                                <span class="middleware editable">Kafka Connect Sink</span>
+                                <span class="arrow">→</span>
+                                <span class="target editable">Operational DB</span>
+                            </div>
+                            <div class="writeback-items">
+                                <span class="wb-item editable">ML Predictions</span>
+                                <span class="wb-item editable">Analytics Results</span>
+                                <span class="wb-item editable">Anomaly Alerts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- GOVERNANCE SECTION -->
+                <!-- ============================================ -->
+                <div class="governance-section">
+                    <div class="section-title">
+                        <span class="direction-arrow governance">🎛️</span>
+                        <h2 class="editable">CROSS-CUTTING CONCERNS</h2>
+                    </div>
+
+                    <div class="governance-grid sortable" id="governance-cards">
+                        <!-- Orchestration -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">🎼</div>
+                            <h4 class="editable">Orchestration</h4>
+                            <p class="editable">Cloud Composer (Airflow)</p>
+                            <div class="env-badges">
+                                <span class="env-badge dev editable">DEV</span>
+                                <span class="env-badge staging editable">STAGING</span>
+                                <span class="env-badge prod editable">PROD</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p>ใช้ <span class="highlight">Cloud Composer 2</span> (managed Apache Airflow) สำหรับ
+                                    orchestrate data pipelines ทั้งหมด</p>
+                                <ul>
+                                    <li>แยก environment ตาม lifecycle: DEV → STAGING → PROD</li>
+                                    <li><span class="tech-tag">DAGs</span> เก็บใน Cloud Source Repos, deploy ผ่าน Cloud
+                                        Build</li>
+                                    <li>Trigger: schedule, event-driven (Pub/Sub sensor), API</li>
+                                    <li>ใช้ <span class="highlight">deferrable operators</span> ลด resource usage</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Monitoring -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">📡</div>
+                            <h4 class="editable">Monitoring</h4>
+                            <p class="editable">Cloud Monitoring & Logging</p>
+                            <div class="sub-items">
+                                <span class="editable">Pipeline Health</span>
+                                <span class="editable">Data Quality</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p>ใช้ <span class="highlight">Cloud Monitoring</span> + <span class="tech-tag">Cloud
+                                        Logging</span> สร้าง observability stack</p>
+                                <ul>
+                                    <li><span class="tech-tag">Metrics</span>: pipeline latency, row counts, error rates
+                                    </li>
+                                    <li><span class="tech-tag">Dashboards</span>: สร้างจาก custom metrics หรือ Grafana
+                                    </li>
+                                    <li><span class="tech-tag">Log-based metrics</span>: ดึง metric จาก log patterns
+                                    </li>
+                                    <li>Uptime checks สำหรับ critical endpoints</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Alerting -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">🔔</div>
+                            <h4 class="editable">Alerting</h4>
+                            <p class="editable">Multi-channel Notifications</p>
+                            <div class="alert-channels">
+                                <span class="editable">📧 Email</span>
+                                <span class="editable">💬 Slack</span>
+                                <span class="editable">🟢 LINE</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p>ใช้ <span class="highlight">Alerting Policy</span> ส่ง notifications ไป multi-channel
+                                </p>
+                                <ul>
+                                    <li><span class="tech-tag">Email</span>: Cloud Monitoring native</li>
+                                    <li><span class="tech-tag">Slack</span>: Webhook integration หรือ Slack app</li>
+                                    <li><span class="tech-tag">LINE</span>: Cloud Functions ส่ง LINE Notify API</li>
+                                    <li>กำหนด severity levels: Critical → Warning → Info</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Data Catalog -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">📚</div>
+                            <h4 class="editable">Data Catalog</h4>
+                            <p class="editable">Dataplex</p>
+                            <div class="sub-items">
+                                <span class="editable">Metadata</span>
+                                <span class="editable">Lineage</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p>ใช้ <span class="highlight">Dataplex</span> + <span class="tech-tag">Data
+                                        Catalog</span> สำหรับ unified data governance</p>
+                                <ul>
+                                    <li><span class="tech-tag">Data Discovery</span>: search datasets, tables, columns
+                                    </li>
+                                    <li><span class="tech-tag">Lineage</span>: auto-track data flow จาก Dataflow/dbt
+                                    </li>
+                                    <li><span class="tech-tag">Policy Tags</span>: กำหนด sensitivity classification</li>
+                                    <li>Data profiles และ quality scores อัตโนมัติ</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Security -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">🔐</div>
+                            <h4 class="editable">Security</h4>
+                            <p class="editable">IAM & Access Control</p>
+                            <div class="sub-items">
+                                <span class="editable">VPC Controls</span>
+                                <span class="editable">Cloud KMS</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p><span class="highlight">Defense-in-depth</span> หลายชั้น security controls</p>
+                                <ul>
+                                    <li><span class="tech-tag">IAM</span>: least privilege, service accounts ต่อ service
+                                    </li>
+                                    <li><span class="tech-tag">VPC-SC</span>: ป้องกัน data exfiltration ระหว่าง projects
+                                    </li>
+                                    <li><span class="tech-tag">Cloud KMS</span>: CMEK encryption สำหรับ BigQuery/GCS
+                                    </li>
+                                    <li><span class="tech-tag">Row/Column Security</span>: ดู BigQuery card ด้านบน</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Data Quality -->
+                        <div class="gov-card draggable">
+                            <div class="gov-icon">✅</div>
+                            <h4 class="editable">Data Quality</h4>
+                            <p class="editable">Validation Framework</p>
+                            <div class="sub-items">
+                                <span class="editable">Soda Core</span>
+                                <span class="editable">Great Expectations</span>
+                            </div>
+                            <div class="card-description">
+                                <div class="desc-title"><span class="icon">💡</span> Solution</div>
+                                <p>ใช้ <span class="highlight">Soda Core</span> ใน Airflow DAG ตรวจสอบ data quality ทุก
+                                    run</p>
+                                <ul>
+                                    <li><span class="tech-tag">Soda Core</span>: YAML-based checks, เขียนง่าย</li>
+                                    <li><span class="tech-tag">Great Expectations</span>: Python-based, ยืดหยุ่นกว่า
+                                    </li>
+                                    <li>Checks: null %, uniqueness, freshness, value ranges</li>
+                                    <li>Fail pipeline หาก quality threshold ไม่ผ่าน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+
+
+        <!-- Context Menu (for right-click options) -->
+        <div class="context-menu" id="contextMenu">
+            <div class="context-item" data-action="edit">✏️ Edit Text</div>
+            <div class="context-item" data-action="duplicate">📋 Duplicate</div>
+            <div class="context-item" data-action="delete">🗑️ Delete</div>
+            <div class="context-item" data-action="addItem">➕ Add Item</div>
+            <div class="context-item" data-action="addComment">💬 Add Comment</div>
+            <div class="context-divider"></div>
+            <div class="context-item" data-action="changeColor">🎨 Change Color</div>
+            <div class="context-item" data-action="viewDetail">🔍 View Details</div>
+        </div>
+
+        <!-- Detail Modal -->
+        <div class="modal-overlay" id="detailModal">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <span class="modal-icon" id="modalIcon">🎼</span>
+                        <h2 id="modalTitle">Component Details</h2>
+                    </div>
+                    <button class="modal-close" id="modalClose">×</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <span class="modal-hint">💡 This is a mockup visualization</span>
+                    <button class="btn-modal" id="modalCloseBtn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mockup Templates (Hidden) -->
+        <div id="mockup-templates" style="display: none;">
+
+            <!-- Airflow DAG Status Mockup -->
+            <template id="mockup-orchestration">
+                <div class="mockup-airflow">
+                    <div class="airflow-header">
+                        <div class="airflow-logo">
+                            <span>🌀</span>
+                            <span>Apache Airflow</span>
+                        </div>
+                        <div class="airflow-env">
+                            <span class="env-tag dev">DEV</span>
+                            <span class="env-tag staging">STAGING</span>
+                            <span class="env-tag prod active">PROD</span>
+                        </div>
+                    </div>
+
+                    <div class="dag-list">
+                        <div class="dag-item success">
+                            <div class="dag-status">✅</div>
+                            <div class="dag-info">
+                                <div class="dag-name">ingest_mysql_to_gcs</div>
+                                <div class="dag-schedule">Schedule: 0 2 * * *</div>
+                            </div>
+                            <div class="dag-runs">
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                            </div>
+                            <div class="dag-last-run">Last: 2 hours ago</div>
+                        </div>
+
+                        <div class="dag-item success">
+                            <div class="dag-status">✅</div>
+                            <div class="dag-info">
+                                <div class="dag-name">transform_dbt_silver</div>
+                                <div class="dag-schedule">Schedule: 0 3 * * *</div>
+                            </div>
+                            <div class="dag-runs">
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                            </div>
+                            <div class="dag-last-run">Last: 1 hour ago</div>
+                        </div>
+
+                        <div class="dag-item running">
+                            <div class="dag-status">🔄</div>
+                            <div class="dag-info">
+                                <div class="dag-name">build_gold_mart</div>
+                                <div class="dag-schedule">Schedule: 0 4 * * *</div>
+                            </div>
+                            <div class="dag-runs">
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run running"></span>
+                                <span class="run pending"></span>
+                                <span class="run pending"></span>
+                            </div>
+                            <div class="dag-last-run">Running now...</div>
+                        </div>
+
+                        <div class="dag-item failed">
+                            <div class="dag-status">❌</div>
+                            <div class="dag-info">
+                                <div class="dag-name">ml_feature_pipeline</div>
+                                <div class="dag-schedule">Schedule: 0 5 * * *</div>
+                            </div>
+                            <div class="dag-runs">
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run failed"></span>
+                                <span class="run pending"></span>
+                                <span class="run pending"></span>
+                            </div>
+                            <div class="dag-last-run">Failed: 30 mins ago</div>
+                        </div>
+
+                        <div class="dag-item success">
+                            <div class="dag-status">✅</div>
+                            <div class="dag-info">
+                                <div class="dag-name">export_to_tableau</div>
+                                <div class="dag-schedule">Schedule: 0 6 * * *</div>
+                            </div>
+                            <div class="dag-runs">
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                                <span class="run success"></span>
+                            </div>
+                            <div class="dag-last-run">Last: 18 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="dag-graph">
+                        <h4>DAG Graph: ingest_mysql_to_gcs</h4>
+                        <div class="graph-nodes">
+                            <div class="graph-node start">Start</div>
+                            <div class="graph-arrow">→</div>
+                            <div class="graph-node task success">extract_data</div>
+                            <div class="graph-arrow">→</div>
+                            <div class="graph-node task success">validate_schema</div>
+                            <div class="graph-arrow">→</div>
+                            <div class="graph-node task success">upload_to_gcs</div>
+                            <div class="graph-arrow">→</div>
+                            <div class="graph-node task success">trigger_dataflow</div>
+                            <div class="graph-arrow">→</div>
+                            <div class="graph-node end">End</div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Monitoring Dashboard Mockup -->
+            <template id="mockup-monitoring">
+                <div class="mockup-monitoring">
+                    <div class="monitoring-header">
+                        <span>📡 Cloud Monitoring Dashboard</span>
+                        <span class="time-range">Last 24 hours</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Pipeline Success Rate</div>
+                            <div class="metric-value success">98.5%</div>
+                            <div class="metric-trend up">↑ 2.3%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Data Processed</div>
+                            <div class="metric-value">2.4 TB</div>
+                            <div class="metric-trend up">↑ 15%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Active DAGs</div>
+                            <div class="metric-value">24</div>
+                            <div class="metric-trend">→ 0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Failed Jobs</div>
+                            <div class="metric-value warning">3</div>
+                            <div class="metric-trend down">↓ 5</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h4>Pipeline Runs Over Time</h4>
+                        <div class="chart-bars">
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 85%"></div>
+                                <div class="bar failed" style="height: 5%"></div>
+                                <span class="bar-label">Mon</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 90%"></div>
+                                <div class="bar failed" style="height: 3%"></div>
+                                <span class="bar-label">Tue</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 88%"></div>
+                                <div class="bar failed" style="height: 8%"></div>
+                                <span class="bar-label">Wed</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 95%"></div>
+                                <div class="bar failed" style="height: 2%"></div>
+                                <span class="bar-label">Thu</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 92%"></div>
+                                <div class="bar failed" style="height: 4%"></div>
+                                <span class="bar-label">Fri</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 80%"></div>
+                                <div class="bar failed" style="height: 2%"></div>
+                                <span class="bar-label">Sat</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar success" style="height: 75%"></div>
+                                <div class="bar failed" style="height: 1%"></div>
+                                <span class="bar-label">Sun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="logs-preview">
+                        <h4>Recent Logs</h4>
+                        <div class="log-entries">
+                            <div class="log-entry info">[INFO] 10:45:23 - Pipeline ingest_mysql started</div>
+                            <div class="log-entry success">[SUCCESS] 10:52:41 - Pipeline ingest_mysql completed</div>
+                            <div class="log-entry info">[INFO] 11:00:00 - Pipeline transform_dbt started</div>
+                            <div class="log-entry warning">[WARN] 11:15:32 - Slow query detected in staging_orders</div>
+                            <div class="log-entry error">[ERROR] 11:30:45 - Pipeline ml_feature failed: OOM</div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- BigQuery Mockup -->
+            <template id="mockup-bigquery">
+                <div class="mockup-bigquery">
+                    <div class="bq-header">
+                        <span>📊 BigQuery Console</span>
+                        <span class="project-id">project: bigdata-prod-001</span>
+                    </div>
+
+                    <div class="bq-explorer">
+                        <div class="dataset-tree">
+                            <div class="tree-item dataset expanded">
+                                <span>📁 raw_layer</span>
+                                <div class="tree-children">
+                                    <div class="tree-item table">📋 mysql_orders</div>
+                                    <div class="tree-item table">📋 mysql_customers</div>
+                                    <div class="tree-item table">📋 oracle_inventory</div>
+                                    <div class="tree-item table">📋 iot_sensor_data</div>
+                                </div>
+                            </div>
+                            <div class="tree-item dataset">
+                                <span>📁 staging_layer</span>
+                            </div>
+                            <div class="tree-item dataset">
+                                <span>📁 marts_layer</span>
+                            </div>
+                            <div class="tree-item dataset">
+                                <span>📁 ml_features</span>
+                            </div>
+                        </div>
+
+                        <div class="query-editor">
+                            <div class="query-tabs">
+                                <span class="tab active">Query 1</span>
+                                <span class="tab">+ New</span>
+                            </div>
+                            <div class="query-content">
+                                <pre><code>SELECT 
+  DATE(created_at) as order_date,
+  COUNT(*) as total_orders,
+  SUM(amount) as total_revenue
+FROM `raw_layer.mysql_orders`
+WHERE created_at >= '2024-01-01'
+GROUP BY 1
+ORDER BY 1 DESC
+LIMIT 100;</code></pre>
+                            </div>
+                            <div class="query-actions">
+                                <button class="run-btn">▶ Run</button>
+                                <span class="cost-estimate">Estimated: 2.5 GB processed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="query-results">
+                        <h4>Query Results (1,234 rows)</h4>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>order_date</th>
+                                    <th>total_orders</th>
+                                    <th>total_revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15</td>
+                                    <td>1,245</td>
+                                    <td>฿3,456,789</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-14</td>
+                                    <td>1,189</td>
+                                    <td>฿3,234,567</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-13</td>
+                                    <td>1,056</td>
+                                    <td>฿2,987,654</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-12</td>
+                                    <td>987</td>
+                                    <td>฿2,765,432</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Vertex AI Mockup -->
+            <template id="mockup-ml">
+                <div class="mockup-vertexai">
+                    <div class="vai-header">
+                        <span>🤖 Vertex AI - Model Registry</span>
+                    </div>
+
+                    <div class="models-list">
+                        <div class="model-card">
+                            <div class="model-header">
+                                <span class="model-icon">📷</span>
+                                <div class="model-info">
+                                    <h4>Object Detection Model</h4>
+                                    <span class="model-type">AutoML Vision</span>
+                                </div>
+                                <span class="model-status deployed">Deployed</span>
+                            </div>
+                            <div class="model-metrics">
+                                <div class="metric">
+                                    <span class="label">Precision</span>
+                                    <span class="value">94.5%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Recall</span>
+                                    <span class="value">92.3%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Predictions/day</span>
+                                    <span class="value">15,234</span>
+                                </div>
+                            </div>
+                            <div class="model-endpoint">
+                                Endpoint:
+                                https://asia-southeast1-aiplatform.googleapis.com/v1/projects/.../endpoints/obj-detect-v3
+                            </div>
+                        </div>
+
+                        <div class="model-card">
+                            <div class="model-header">
+                                <span class="model-icon">⚡</span>
+                                <div class="model-info">
+                                    <h4>Failure Prediction Model</h4>
+                                    <span class="model-type">AutoML Tabular</span>
+                                </div>
+                                <span class="model-status deployed">Deployed</span>
+                            </div>
+                            <div class="model-metrics">
+                                <div class="metric">
+                                    <span class="label">AUC-ROC</span>
+                                    <span class="value">0.89</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">F1-Score</span>
+                                    <span class="value">0.87</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Predictions/day</span>
+                                    <span class="value">8,456</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="training-jobs">
+                        <h4>Recent Training Jobs</h4>
+                        <div class="job-list">
+                            <div class="job-item completed">
+                                <span class="job-status">✅</span>
+                                <span class="job-name">obj-detect-v3-training</span>
+                                <span class="job-time">Completed 2 days ago</span>
+                            </div>
+                            <div class="job-item running">
+                                <span class="job-status">🔄</span>
+                                <span class="job-name">failure-pred-v2-retrain</span>
+                                <span class="job-time">Running (45% complete)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Data Catalog Mockup -->
+            <template id="mockup-catalog">
+                <div class="mockup-dataplex">
+                    <div class="dp-header">
+                        <span>📚 Dataplex - Data Catalog</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="🔍 Search tables, columns, or tags..." value="orders">
+                        <button>Search</button>
+                    </div>
+
+                    <div class="search-results">
+                        <h4>Search Results for "orders" (12 results)</h4>
+
+                        <div class="catalog-item">
+                            <div class="item-header">
+                                <span class="item-icon">📋</span>
+                                <div class="item-info">
+                                    <h5>raw_layer.mysql_orders</h5>
+                                    <span class="item-type">Table · BigQuery</span>
+                                </div>
+                                <div class="item-tags">
+                                    <span class="tag pii">PII</span>
+                                    <span class="tag">Transactional</span>
+                                </div>
+                            </div>
+                            <div class="item-desc">Raw orders data from MySQL source system</div>
+                            <div class="item-meta">
+                                <span>📊 15.2M rows</span>
+                                <span>📅 Updated: 2 hours ago</span>
+                                <span>👤 Owner: data-engineering@company.com</span>
+                            </div>
+                        </div>
+
+                        <div class="catalog-item">
+                            <div class="item-header">
+                                <span class="item-icon">📋</span>
+                                <div class="item-info">
+                                    <h5>marts_layer.fact_orders</h5>
+                                    <span class="item-type">Table · BigQuery</span>
+                                </div>
+                                <div class="item-tags">
+                                    <span class="tag gold">Gold</span>
+                                    <span class="tag">Analytics</span>
+                                </div>
+                            </div>
+                            <div class="item-desc">Fact table for order analytics with aggregations</div>
+                            <div class="item-meta">
+                                <span>📊 8.5M rows</span>
+                                <span>📅 Updated: 4 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lineage-preview">
+                        <h4>Data Lineage: fact_orders</h4>
+                        <div class="lineage-graph">
+                            <div class="lineage-node source">mysql_orders</div>
+                            <div class="lineage-arrow">→</div>
+                            <div class="lineage-node process">dbt_stg_orders</div>
+                            <div class="lineage-arrow">→</div>
+                            <div class="lineage-node target">fact_orders</div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Security Mockup -->
+            <template id="mockup-security">
+                <div class="mockup-security">
+                    <div class="sec-header">
+                        <span>🔐 IAM & Security Console</span>
+                    </div>
+
+                    <div class="security-overview">
+                        <div class="sec-metric">
+                            <span class="sec-icon">👥</span>
+                            <span class="sec-value">156</span>
+                            <span class="sec-label">Service Accounts</span>
+                        </div>
+                        <div class="sec-metric">
+                            <span class="sec-icon">🔑</span>
+                            <span class="sec-value">45</span>
+                            <span class="sec-label">IAM Policies</span>
+                        </div>
+                        <div class="sec-metric">
+                            <span class="sec-icon">🛡️</span>
+                            <span class="sec-value">12</span>
+                            <span class="sec-label">VPC Controls</span>
+                        </div>
+                        <div class="sec-metric">
+                            <span class="sec-icon">🔒</span>
+                            <span class="sec-value">8</span>
+                            <span class="sec-label">KMS Keys</span>
+                        </div>
+                    </div>
+
+                    <div class="access-policies">
+                        <h4>BigQuery Access Policies</h4>
+                        <div class="policy-list">
+                            <div class="policy-item">
+                                <span class="policy-icon">👤</span>
+                                <div class="policy-info">
+                                    <span class="policy-name">sales_analysts@company.com</span>
+                                    <span class="policy-role">BigQuery Data Viewer</span>
+                                </div>
+                                <span class="policy-scope">marts_layer.*</span>
+                            </div>
+                            <div class="policy-item">
+                                <span class="policy-icon">👤</span>
+                                <div class="policy-info">
+                                    <span class="policy-name">data_engineers@company.com</span>
+                                    <span class="policy-role">BigQuery Data Editor</span>
+                                </div>
+                                <span class="policy-scope">*.*</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rls-preview">
+                        <h4>Row-Level Security Policies</h4>
+                        <div class="rls-item">
+                            <code>CREATE ROW ACCESS POLICY region_filter ON marts_layer.fact_sales
+GRANT TO ("group:sales_th@company.com")
+FILTER USING (region = 'TH');</code>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Generic Component Mockup -->
+            <template id="mockup-generic">
+                <div class="mockup-generic">
+                    <div class="generic-header">
+                        <span id="genericIcon">📦</span>
+                        <span id="genericTitle">Component Details</span>
+                    </div>
+
+                    <div class="generic-content">
+                        <div class="generic-section">
+                            <h4>Overview</h4>
+                            <p id="genericDesc">This component is part of the Big Data Architecture.</p>
+                        </div>
+
+                        <div class="generic-section">
+                            <h4>Configuration</h4>
+                            <div class="config-items">
+                                <div class="config-item">
+                                    <span class="config-key">Status:</span>
+                                    <span class="config-value success">Active</span>
+                                </div>
+                                <div class="config-item">
+                                    <span class="config-key">Region:</span>
+                                    <span class="config-value">asia-southeast1</span>
+                                </div>
+                                <div class="config-item">
+                                    <span class="config-key">Environment:</span>
+                                    <span class="config-value">Production</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="generic-section">
+                            <h4>Related Resources</h4>
+                            <ul class="resource-list">
+                                <li>📋 Documentation</li>
+                                <li>📊 Metrics Dashboard</li>
+                                <li>🔧 Configuration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Screenshot Guide Modal -->
+        <div class="modal-overlay" id="screenshotModal">
+            <div class="modal-container" style="max-width: 800px;">
+                <div class="modal-header">
+                    <div class="modal-title-bar">
+                        <span class="modal-icon">📸</span>
+                        <h3 class="modal-title-text">วิธีแคปจอ PNG แบบยาวทั้งหน้า (Full Page Screenshot)</h3>
+                    </div>
+                    <button class="modal-close" id="screenshotModalClose">×</button>
+                </div>
+                <div class="modal-body" style="padding: 1.5rem; max-height: 70vh; overflow-y: auto;">
+                    <!-- วิธีที่ 1: Chrome DevTools -->
+                    <div class="screenshot-method"
+                        style="background: linear-gradient(135deg, rgba(66,133,244,0.1), rgba(52,168,83,0.05)); border: 1px solid #4285f4; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <h4
+                            style="color: #4285f4; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span
+                                style="background: #4285f4; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">1</span>
+                            วิธีที่ 1: Chrome DevTools (ไม่ต้องติดตั้งเพิ่ม ✨)
+                        </h4>
+                        <div
+                            style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <p style="color: #e6edf3; margin-bottom: 0.5rem;"><strong>ขั้นตอน:</strong></p>
+                            <ol style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
+                                <li>กด <kbd
+                                        style="background: #30363d; padding: 2px 8px; border-radius: 4px; border: 1px solid #484f58; font-family: monospace;">F12</kbd>
+                                    หรือ <kbd
+                                        style="background: #30363d; padding: 2px 8px; border-radius: 4px; border: 1px solid #484f58; font-family: monospace;">Ctrl
+                                        + Shift + I</kbd> เปิด DevTools</li>
+                                <li>กด <kbd
+                                        style="background: #30363d; padding: 2px 8px; border-radius: 4px; border: 1px solid #484f58; font-family: monospace;">Ctrl
+                                        + Shift + P</kbd> (Windows) หรือ <kbd
+                                        style="background: #30363d; padding: 2px 8px; border-radius: 4px; border: 1px solid #484f58; font-family: monospace;">Cmd
+                                        + Shift + P</kbd> (Mac)</li>
+                                <li>พิมพ์ "<span style="color: #58a6ff; font-family: monospace;">Capture full size
+                                        screenshot</span>" แล้วกด Enter</li>
+                                <li>รูปภาพ PNG จะถูกดาวน์โหลดอัตโนมัติ 🎉</li>
+                            </ol>
+                        </div>
+                        <div style="position: relative; background: #0d1117; border-radius: 8px; overflow: hidden;">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='200' viewBox='0 0 700 200'%3E%3Crect fill='%230d1117' width='700' height='200'/%3E%3Crect fill='%23161b22' x='10' y='10' width='680' height='35' rx='4'/%3E%3Ctext fill='%238b949e' x='20' y='32' font-family='monospace' font-size='12'%3E%3E Capture full size screenshot%3C/text%3E%3Crect fill='%234285f4' x='10' y='55' width='280' height='35' rx='4'/%3E%3Ctext fill='white' x='20' y='77' font-family='system-ui' font-size='12'%3E📷 Capture full size screenshot%3C/text%3E%3Crect fill='%23161b22' x='10' y='100' width='280' height='35' rx='4'/%3E%3Ctext fill='%238b949e' x='20' y='122' font-family='system-ui' font-size='12'%3E📷 Capture screenshot%3C/text%3E%3Crect fill='%23161b22' x='10' y='145' width='280' height='35' rx='4'/%3E%3Ctext fill='%238b949e' x='20' y='167' font-family='system-ui' font-size='12'%3E📷 Capture node screenshot%3C/text%3E%3C/svg%3E"
+                                alt="DevTools Screenshot Guide" style="width: 100%; display: block;">
+                        </div>
+                    </div>
+
+                    <!-- วิธีที่ 2: GoFullPage Extension -->
+                    <div class="screenshot-method"
+                        style="background: linear-gradient(135deg, rgba(251,188,5,0.1), rgba(234,67,53,0.05)); border: 1px solid #fbbc05; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <h4
+                            style="color: #fbbc05; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span
+                                style="background: #fbbc05; color: #1c2430; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">2</span>
+                            วิธีที่ 2: GoFullPage Extension (แนะนำ ⭐)
+                        </h4>
+                        <div
+                            style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <p style="color: #e6edf3; margin-bottom: 0.5rem;"><strong>ขั้นตอน:</strong></p>
+                            <ol style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
+                                <li>ติดตั้ง Extension จาก Chrome Web Store</li>
+                                <li>คลิกไอคอน Extension (รูปกล้อง) หรือกด <kbd
+                                        style="background: #30363d; padding: 2px 8px; border-radius: 4px; border: 1px solid #484f58; font-family: monospace;">Alt
+                                        + Shift + P</kbd></li>
+                                <li>รอให้ Extension scroll และจับภาพทั้งหน้า</li>
+                                <li>เลือกดาวน์โหลดเป็น PNG หรือ PDF 📥</li>
+                            </ol>
+                        </div>
+                        <a href="https://chrome.google.com/webstore/detail/gofullpage-full-page-scre/fdpohaocaechififmbbbbbknoalclacl"
+                            target="_blank"
+                            style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #fbbc05, #ea4335); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s;">
+                            🛒 ติดตั้ง GoFullPage
+                            <span style="font-size: 12px; opacity: 0.8;">(ฟรี)</span>
+                        </a>
+                    </div>
+
+                    <!-- วิธีที่ 3: FireShot -->
+                    <div class="screenshot-method"
+                        style="background: linear-gradient(135deg, rgba(234,67,53,0.1), rgba(66,133,244,0.05)); border: 1px solid #ea4335; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <h4
+                            style="color: #ea4335; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span
+                                style="background: #ea4335; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">3</span>
+                            วิธีที่ 3: FireShot Extension
+                        </h4>
+                        <div
+                            style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <p style="color: #e6edf3; margin-bottom: 0.5rem;"><strong>ขั้นตอน:</strong></p>
+                            <ol style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
+                                <li>ติดตั้ง FireShot จาก Chrome Web Store</li>
+                                <li>คลิกขวา หรือคลิกไอคอน Extension</li>
+                                <li>เลือก "Capture entire page"</li>
+                                <li>บันทึกเป็น PNG, PDF หรือ Copy to Clipboard 📋</li>
+                            </ol>
+                        </div>
+                        <a href="https://chrome.google.com/webstore/detail/take-webpage-screenshots/mcbpblocgmgfnpjjppndjkmgjaogfceg"
+                            target="_blank"
+                            style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #ea4335, #4285f4); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s;">
+                            🛒 ติดตั้ง FireShot
+                            <span style="font-size: 12px; opacity: 0.8;">(ฟรี)</span>
+                        </a>
+                    </div>
+
+                    <!-- Tips -->
+                    <div
+                        style="background: linear-gradient(135deg, rgba(52,168,83,0.1), rgba(52,168,83,0.05)); border: 1px solid #34a853; border-radius: 12px; padding: 1.5rem;">
+                        <h4 style="color: #34a853; margin-bottom: 1rem;">💡 เคล็ดลับ</h4>
+                        <ul style="color: #8b949e; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>🖥️ <strong>DevTools</strong> - ใช้ Zoom out (<kbd
+                                    style="background: #30363d; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 11px;">Ctrl
+                                    + -</kbd>) ก่อนแคปเพื่อให้ภาพครบทุกส่วน</li>
+                            <li>📐 สำหรับหน้ายาวมากๆ ให้ใช้ Extension จะได้ผลดีกว่า</li>
+                            <li>🎨 ภาพที่ได้จะเป็น PNG ความละเอียดสูง พร้อมใช้งาน</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-action" id="screenshotModalCloseBtn"
+                        style="background: linear-gradient(135deg, #4285f4, #34a853);">
+                        <span class="icon">✓</span>
+                        <span>เข้าใจแล้ว!</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>
